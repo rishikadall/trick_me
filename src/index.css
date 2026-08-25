@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-white font-body antialiased;
+    background-image:
+      radial-gradient(60% 50% at 15% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+      radial-gradient(50% 45% at 100% 10%, rgba(255, 61, 154, 0.12), transparent 60%),
+      radial-gradient(45% 40% at 50% 100%, rgba(34, 224, 224, 0.1), transparent 60%);
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  /* Visible, high-contrast focus ring for keyboard users everywhere */
+  :focus-visible {
+    outline: 3px solid #ffd23f;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #8b5cf6;
+    color: white;
+  }
+}
+
+@layer utilities {
+  .grain-overlay {
+    background-image: var(--grain-image, none);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #ff3d9a 0%, #8b5cf6 50%, #22e0e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Respect users who've asked for less motion, without breaking comprehension */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
