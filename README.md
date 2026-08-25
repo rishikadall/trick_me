@@ -84,34 +84,6 @@ none of them know anything about scoring, profiles, or each other.
 
 ---
 
-## The "AI" layer — `analyzePlayer()`
-
-`src/lib/analyzePlayer.ts` exports one function:
-
-```ts
-analyzePlayer(results: GameResult[]): AnalysisResult
-// -> { profile, stats, verdict }
-```
-
-Today it's 100% local and deterministic: a set of weighted formulas turns
-five `GameResult`s into six 0–100 stats (Pattern Recognition, Reaction
-Speed, Memory, Impulsiveness, Attention, Trick Resistance), a rule cascade
-picks one of 8 profiles from those stats, and a small template picks a line
-of "AI verdict" commentary. Same inputs always produce the same output —
-nothing to fail, nothing that needs a network connection.
-
-**Where a real LLM would plug in later:** the file has a `TODO` comment
-at the top marking exactly where to swap `craftVerdict()` (and optionally
-the profile description) for a real API call — e.g. a tiny serverless
-function that takes the results + computed stats and returns 1–2
-sentences of genuinely personalized commentary. The scoring and profile
-selection can stay exactly as they are; the model would only be asked to
-*narrate* numbers that are already computed, not invent them, so a failed
-API call can always fall back to the local copy with zero user-facing
-breakage.
-
----
-
 ## Persistence
 
 Nothing about mid-game progress is saved to `localStorage` on purpose — a
