@@ -15,7 +15,6 @@ import { loadSoundPreference } from './lib/sound'
 import { bumpPlayCount, setLastProfileId } from './lib/storage'
 import type { AnalysisResult, GameId, GameResult } from './types'
 
-// Read the saved sound preference once, before first render.
 loadSoundPreference()
 
 const GAME_ORDER: GameId[] = ['cups', 'imposter', 'memory', 'trick', 'changed']
@@ -82,66 +81,39 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-ink">
-      <AnimatePresence mode="wait">
-        {phase === 'landing' && (
-          <motion.div key="landing" exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-            <Landing onPlay={startGame} />
-          </motion.div>
-        )}
+      {phase === 'landing' && <Landing onPlay={startGame} />}
 
-        {phase === 'playing' && (
-          <motion.div
-            key="playing"
-            className="flex min-h-[100dvh] flex-col gap-10 px-4 pb-16 pt-8 sm:pt-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <ProgressBar current={currentGame} />
+      {phase === 'playing' && (
+        <div className="flex min-h-[100dvh] flex-col gap-10 px-4 pb-16 pt-8 sm:pt-12">
+          <ProgressBar current={currentGame} />
 
-            <div className="flex flex-1 items-center justify-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentGame}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3 }}
-                  className="w-full"
-                >
-                  {currentGame === 'cups' && <Game1Cups onComplete={handleGameComplete} />}
-                  {currentGame === 'imposter' && <Game2Imposter onComplete={handleGameComplete} />}
-                  {currentGame === 'memory' && <Game3Memory onComplete={handleGameComplete} />}
-                  {currentGame === 'trick' && <Game4TrickButtons onComplete={handleGameComplete} />}
-                  {currentGame === 'changed' && <Game5WhatChanged onComplete={handleGameComplete} />}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          <div className="flex flex-1 items-center justify-center">
+            <motion.div
+              key={currentGame}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="w-full"
+            >
+              {currentGame === 'cups' && <Game1Cups onComplete={handleGameComplete} />}
+              {currentGame === 'imposter' && <Game2Imposter onComplete={handleGameComplete} />}
+              {currentGame === 'memory' && <Game3Memory onComplete={handleGameComplete} />}
+              {currentGame === 'trick' && <Game4TrickButtons onComplete={handleGameComplete} />}
+              {currentGame === 'changed' && <Game5WhatChanged onComplete={handleGameComplete} />}
+            </motion.div>
+          </div>
 
-            {beat && (
-              <FeedbackBeat headline={beat.headline} tone={beat.tone} onDone={handleBeatDone} />
-            )}
-          </motion.div>
-        )}
+          <AnimatePresence>
+            {beat && <FeedbackBeat headline={beat.headline} tone={beat.tone} onDone={handleBeatDone} />}
+          </AnimatePresence>
+        </div>
+      )}
 
-        {phase === 'analyzing' && (
-          <motion.div key="analyzing" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-            <Analyzing onDone={handleAnalyzingDone} />
-          </motion.div>
-        )}
+      {phase === 'analyzing' && <Analyzing onDone={handleAnalyzingDone} />}
 
-        {phase === 'result' && analysis && (
-          <motion.div
-            key="result"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35 }}
-          >
-            <Result analysis={analysis} onPlayAgain={handlePlayAgain} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {phase === 'result' && analysis && (
+        <Result analysis={analysis} onPlayAgain={handlePlayAgain} />
+      )}
     </div>
   )
 }
