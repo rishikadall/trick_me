@@ -38,6 +38,7 @@ function makeBeat(result: GameResult) {
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>('landing')
+  console.log('PHASE:', phase, 'gameIndex:', useRef(0).current) // TEMP DEBUG
   const [gameIndex, setGameIndex] = useState(0)
   const [results, setResults] = useState<GameResult[]>([])
   const [beat, setBeat] = useState<ReturnType<typeof makeBeat> | null>(null)
